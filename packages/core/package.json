@@ -59,7 +59,7 @@
     "@scure/base": "^2.0.0",
     "node-vault": "^0.13.0",
     "pkcs11js": "^2.1.6",
-    "uuid": "^11.1.0",
+    "uuid": "^14.0.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
