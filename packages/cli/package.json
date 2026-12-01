@@ -21,7 +21,7 @@
     "@idiomark/projectors": "workspace:*",
     "@idiomark/sdk": "workspace:*",
     "chalk": "^5.4.1",
-    "commander": "^13.1.0",
+    "commander": "^15.1.0",
     "inquirer": "^9.2.23",
     "ora": "^8.1.1",
     "uuid": "^11.1.0"
