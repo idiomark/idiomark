@@ -27,7 +27,7 @@
     "uuid": "^14.0.3"
   },
   "devDependencies": {
-    "@rollup/rollup-win32-x64-msvc": "^4.68.8",
+    "@rollup/rollup-win32-x64-msvc": "^4.69.3",
     "@types/inquirer": "^9.0.7",
     "@types/node": "^22.13.5",
     "@types/uuid": "^10.0.0",
