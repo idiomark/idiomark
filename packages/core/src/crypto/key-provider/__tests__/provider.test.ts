@@ -5,6 +5,7 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest'
+import { bytesToHex } from '@noble/hashes/utils'
 import { SoftwareKeyProvider } from '../software-provider.js'
 import { createKeyProvider, createKeyProviderSync } from '../provider-factory.js'
 import type { KeyAlgorithm, KeyUsage } from '../types.js'
@@ -104,6 +105,36 @@ describe('SoftwareKeyProvider', () => {
       const isValid = await provider.verify(keyRef, signResult.signature, data)
 
       expect(isValid).toBe(true)
+    })
+
+    // Vectors generated with @noble/curves 1.9.7 over sha256(data) for
+    // secp256k1. @noble/curves 2.x prehashes by default, which would
+    // double-hash and break signatures made by earlier releases.
+    it('should reproduce and verify curves 1.x signature vectors', async () => {
+      const privateKey = Uint8Array.from({ length: 32 }, (_, i) => i + 1)
+      const data = new TextEncoder().encode('idiomark signature compatibility vector')
+
+      const secp256k1Sig =
+        'f00e393fa39d2f24362fc48fe90fd04000e7eddebbe14cd95c8506bddbd45d8c' +
+        '73c9d372fb32fc9e68325928db6c54193a9f4541fcaf959e748585aef6c08d1f'
+      const secpKeyRef = await provider.importKey(privateKey, 'secp256k1', ['sign', 'verify'])
+
+      expect(secpKeyRef.publicKeyHex).toBe(
+        '0284bf7562262bbd6940085748f3be6afa52ae317155181ece31b66351ccffa4b0'
+      )
+      expect(bytesToHex((await provider.sign(secpKeyRef, data)).signature)).toBe(secp256k1Sig)
+      expect(await provider.verify(secpKeyRef, hexToBytes(secp256k1Sig), data)).toBe(true)
+
+      const ed25519Sig =
+        '05f1a300793a7b7c746c1897b678f795f7acebfcb19005e5a4bb2f21cd4dd2d1' +
+        '902dac7f3aaa5e53523d3a00f37b5f1c0fdb21e1cb272ed2bb7296910e1db109'
+      const ed25519KeyRef = await provider.importKey(privateKey, 'ed25519', ['sign', 'verify'])
+
+      expect(ed25519KeyRef.publicKeyHex).toBe(
+        '79b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664'
+      )
+      expect(bytesToHex((await provider.sign(ed25519KeyRef, data)).signature)).toBe(ed25519Sig)
+      expect(await provider.verify(ed25519KeyRef, hexToBytes(ed25519Sig), data)).toBe(true)
     })
 
     it('should reject signing with non-signing key', async () => {

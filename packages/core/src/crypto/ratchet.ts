@@ -21,7 +21,7 @@
 import { xchacha20poly1305 } from '@noble/ciphers/chacha.js'
 import { blake2b } from '@noble/hashes/blake2b'
 import { randomBytes } from '@noble/hashes/utils'
-import { x25519 } from '@noble/curves/ed25519'
+import { x25519 } from '@noble/curves/ed25519.js'
 
 // ============================================================================
 // Constants
