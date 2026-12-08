@@ -13,9 +13,9 @@
 import { randomBytes } from '@noble/hashes/utils'
 import { bytesToHex, hexToBytes } from '@noble/hashes/utils'
 import { sha256 } from '@noble/hashes/sha256'
-import { ed25519 } from '@noble/curves/ed25519'
-import { secp256k1 } from '@noble/curves/secp256k1'
-import { x25519 } from '@noble/curves/ed25519'
+import { ed25519 } from '@noble/curves/ed25519.js'
+import { secp256k1 } from '@noble/curves/secp256k1.js'
+import { x25519 } from '@noble/curves/ed25519.js'
 // @ts-ignore - noble/ciphers uses .js extension
 import { xchacha20poly1305 } from '@noble/ciphers/chacha.js'
 import type {
@@ -213,7 +213,7 @@ export class SoftwareKeyProvider implements KeyProvider {
       case 'secp256k1':
         // Hash the message first for secp256k1
         const messageHash = sha256(data)
-        signature = secp256k1.sign(messageHash, key.privateKey).toCompactRawBytes()
+        signature = secp256k1.sign(messageHash, key.privateKey, { prehash: false })
         break
 
       default:
@@ -246,7 +246,7 @@ export class SoftwareKeyProvider implements KeyProvider {
 
         case 'secp256k1':
           const messageHash = sha256(data)
-          return secp256k1.verify(signature, messageHash, key.publicKey)
+          return secp256k1.verify(signature, messageHash, key.publicKey, { prehash: false })
 
         default:
           throw new Error(`Verification not supported for algorithm: ${key.algorithm}`)
