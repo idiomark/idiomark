@@ -1,5 +1,14 @@
 # @idiomark/core
 
+## 0.1.4
+
+### Patch Changes
+
+- [#70](https://github.com/idiomark/idiomark/pull/70) [`7ede4d0`](https://github.com/idiomark/idiomark/commit/7ede4d0810cf853f6050530352ab4eb41ab3f0c2) Thanks [@JordanNewell](https://github.com/JordanNewell)! - Upgrade `@noble/curves` to 2.x. secp256k1 signing and verification keep
+  operating on the sha256 digest of the message (`prehash: false`), so
+  signatures made by earlier releases still verify and new signatures stay
+  byte-compatible.
+
 ## 0.1.3
 
 ### Patch Changes
