@@ -1,5 +1,13 @@
 # @idiomark/projectors
 
+## 0.1.4
+
+### Patch Changes
+
+- Updated dependencies [[`7ede4d0`](https://github.com/idiomark/idiomark/commit/7ede4d0810cf853f6050530352ab4eb41ab3f0c2)]:
+  - @idiomark/core@0.1.4
+  - @idiomark/inference@0.1.4
+
 ## 0.1.3
 
 ### Patch Changes
