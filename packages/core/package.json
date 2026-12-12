@@ -50,20 +50,20 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@aws-sdk/client-kms": "^3.1184.0",
+    "@aws-sdk/client-kms": "^3.1188.0",
     "@azure/identity": "^4.13.0",
     "@azure/keyvault-keys": "^4.11.0",
-    "@noble/ciphers": "^2.1.1",
-    "@noble/curves": "^2.4.0",
+    "@noble/ciphers": "^2.5.0",
+    "@noble/curves": "^2.5.0",
     "@noble/hashes": "^1.8.0",
-    "@scure/base": "^2.0.0",
+    "@scure/base": "^2.5.0",
     "node-vault": "^0.13.0",
     "pkcs11js": "^2.1.6",
     "uuid": "^14.0.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@rollup/rollup-win32-x64-msvc": "^4.69.3",
+    "@rollup/rollup-win32-x64-msvc": "^4.70.2",
     "@types/node": "^22.13.5",
     "@types/uuid": "^10.0.0",
     "tsup": "^9.0.0",
